@@ -528,14 +528,14 @@ async fn status_model_provider_uses_bedrock_runtime_base_url() {
             region: Some("eu-west-1".to_string()),
         }));
     config.model_provider.base_url =
-        Some("https://bedrock-mantle.us-east-1.api.aws/openai/v1".to_string());
+        Some("https://bedrock-mantle.us-east-1.api.aws/v1".to_string());
     let usage = TokenUsage::default();
     let captured_at = chrono::Local
         .with_ymd_and_hms(2024, 1, 2, 3, 4, 5)
         .single()
         .expect("timestamp");
     let model_slug = crate::legacy_core::test_support::get_model_offline(config.model.as_deref());
-    let runtime_base_url = "https://bedrock-mantle.eu-west-1.api.aws/openai/v1";
+    let runtime_base_url = "https://bedrock-mantle.eu-west-1.api.aws/v1";
 
     let (composite, _handle) = new_status_output_with_rate_limits_handle(
         &config,
